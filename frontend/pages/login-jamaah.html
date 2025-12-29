@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Login Jamaah | Mushola Al-Ikhlas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="../css/login-jamaah.css">
+
+  <!-- GOOGLE OAUTH -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="https://www.google.com/recaptcha/api.js?render=6LfuBDYsAAAAAEEJJeXeNCy-j4T1zVQvx7C1uvaL"></script>
+</head>
+<script src="../js/recaptcha.js"></script>
+
+<body>
+
+  <div class="login-box">
+    <h2>LOGIN JAMAAH</h2>
+
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="loginEmail()">Login</button>
+
+    <hr>
+
+    <!-- GOOGLE LOGIN -->
+    <div id="g_id_onload" data-client_id="742858019362-gdd1ei74g9oa78t6l4g1hdia12obldfi.apps.googleusercontent.com"
+      data-callback="handleGoogleLogin">
+    </div>
+
+    <div class="g_id_signin" data-theme="outline" data-size="large"></div>
+
+    <p>Belum punya akun?
+      <a href="register-jamaah.html">Daftar</a>
+    </p>
+
+    <p>
+      <a href="forgot-password.html">Lupa password?</a>
+    <p>
+
+    <p>
+      <a href="../admin/login.html">Admin Login</a>
+    </p>
+
+  </div>
+
+  <script type="module" src="../js/auth.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,134 @@
+/* ================= LOGIN JAMAAH ================= */
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at top, rgba(255,215,0,0.12), transparent 60%),
+    linear-gradient(135deg, #061913, #0b2b22);
+  font-family: 'Poppins', sans-serif;
+}
+
+/* BOX LOGIN */
+.login-box {
+  width: 100%;
+  max-width: 420px;
+  padding: 35px 30px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,215,0,0.35);
+  box-shadow:
+    0 0 30px rgba(255,215,0,0.25),
+    inset 0 0 25px rgba(255,255,255,0.08);
+  animation: fadeUp 0.8s ease;
+}
+
+/* JUDUL */
+.login-box h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: var(--accent-color, gold);
+  letter-spacing: 1px;
+}
+
+/* INPUT */
+.login-box input {
+  width: 100%;
+  padding: 13px 15px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,215,0,0.3);
+  background: rgba(0,0,0,0.35);
+  color: white;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.login-box input::placeholder {
+  color: rgba(255,255,255,0.6);
+}
+
+.login-box input:focus {
+  border-color: gold;
+  box-shadow: 0 0 12px rgba(255,215,0,0.4);
+}
+
+/* BUTTON LOGIN */
+.login-box button {
+  width: 100%;
+  padding: 13px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  color: black;
+  background: linear-gradient(135deg, gold, #ffd966);
+  box-shadow: 0 0 20px rgba(255,215,0,0.4);
+  transition: 0.3s;
+}
+
+.login-box button:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 35px rgba(255,215,0,0.6);
+}
+
+/* GARIS */
+.login-box hr {
+  margin: 22px 0;
+  border: none;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255,215,0,0.6),
+    transparent
+  );
+}
+
+/* GOOGLE BUTTON WRAPPER */
+.g_id_signin {
+  display: flex !important;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+/* LINK DAFTAR */
+.login-box p {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 14px;
+  color: rgba(255,255,255,0.8);
+}
+
+.login-box a {
+  color: gold;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.login-box a:hover {
+  text-decoration: underline;
+}
+
+/* ANIMASI */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.logo {
+  width: 88px;
+  margin-bottom: 14px;
+  filter: drop-shadow(0 0 10px rgba(0,255,213,0.5));
+}

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Chat</title>
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <style>
+    body{font-family:sans-serif}
+    #chat{height:300px;overflow:auto;border:1px solid #ccc;padding:10px}
+    .me{text-align:right;color:green}
+    .other{text-align:left;color:blue}
+  </style>
+</head>
+<body>
+
+<h2>💬 Chat Admin</h2>
+
+<select id="adminSelect"></select>
+<div id="chat"></div>
+
+<input id="msg" placeholder="Ketik pesan..." />
+<button onclick="send()">Kirim</button>
+
+<script src="../js/admin-chat.js"></script>
+</body>
+</html>

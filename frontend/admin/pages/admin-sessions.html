@@ -1,0 +1,35 @@
+<h2>🔐 Admin Online</h2>
+
+<table border="1">
+<tr>
+  <th>Email</th><th>Role</th><th>IP</th><th>Last Active</th><th>Aksi</th>
+</tr>
+<tbody id="sessions"></tbody>
+</table>
+
+<script>
+fetch("/api/admin-sessions", {
+  headers: { Authorization: "Bearer " + localStorage.token }
+})
+.then(r=>r.json())
+.then(data=>{
+  sessions.innerHTML = data.map(s=>`
+    <tr>
+      <td>${s.admin_email}</td>
+      <td>${s.role}</td>
+      <td>${s.ip_address}</td>
+      <td>${new Date(s.last_active).toLocaleString()}</td>
+      <td>
+        <button onclick="kick(${s.id})">Force Logout</button>
+      </td>
+    </tr>
+  `).join("");
+});
+
+function kick(id){
+  fetch("/api/admin-sessions/"+id,{
+    method:"DELETE",
+    headers:{Authorization:"Bearer "+localStorage.token}
+  }).then(()=>location.reload());
+}
+</script>

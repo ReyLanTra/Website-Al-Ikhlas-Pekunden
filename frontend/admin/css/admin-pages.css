@@ -1,0 +1,276 @@
+/* ===============================
+   ADMIN PAGE GLOBAL STYLE
+================================= */
+
+:root {
+  --primary: #0f766e;
+  --secondary: #134e4a;
+  --gold: #facc15;
+  --bg: #0f172a;
+  --card: rgba(255, 255, 255, 0.08);
+  --text: #e5e7eb;
+  --danger: #dc2626;
+  --success: #16a34a;
+  --warning: #f59e0b;
+  --radius: 18px;
+  --blur: blur(18px);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #0f766e, #020617);
+  min-height: 100vh;
+  padding: 40px;
+  color: var(--text);
+}
+
+/* ===============================
+   PAGE TITLE
+================================= */
+
+h2 {
+  font-size: 28px;
+  margin-bottom: 25px;
+  text-align: center;
+  color: var(--gold);
+  text-shadow: 0 0 15px rgba(250, 204, 21, 0.6);
+}
+
+/* ===============================
+   CARD CONTAINER
+================================= */
+
+.card-admin {
+  background: var(--card);
+  backdrop-filter: var(--blur);
+  border-radius: var(--radius);
+  padding: 25px;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.4);
+  margin-bottom: 40px;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+/* ===============================
+   FORM STYLE (PENGUMUMAN)
+================================= */
+
+form {
+  display: grid;
+  gap: 15px;
+}
+
+input,
+textarea {
+  background: rgba(255,255,255,0.1);
+  border: none;
+  padding: 14px 16px;
+  border-radius: 14px;
+  color: var(--text);
+  outline: none;
+  font-size: 14px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgba(255,255,255,0.6);
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+button {
+  border: none;
+  padding: 12px 18px;
+  border-radius: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* ===============================
+   BUTTON VARIANTS
+================================= */
+
+.btn-primary {
+  background: linear-gradient(135deg, #14b8a6, #0f766e);
+  color: #fff;
+  box-shadow: 0 0 20px rgba(20, 184, 166, 0.5);
+}
+
+.btn-primary:hover {
+  transform: scale(1.05);
+}
+
+.btn-warning {
+  background: linear-gradient(135deg, #facc15, #ca8a04);
+  color: #000;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #ef4444, #991b1b);
+  color: #fff;
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #22c55e, #166534);
+  color: #fff;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+/* ===============================
+   TABLE STYLE (JAMAAH)
+================================= */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+thead {
+  background: rgba(255,255,255,0.1);
+}
+
+th, td {
+  padding: 14px;
+  text-align: center;
+  font-size: 14px;
+}
+
+th {
+  color: var(--gold);
+}
+
+tbody tr {
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+tbody tr:hover {
+  background: rgba(255,255,255,0.05);
+}
+
+/* ===============================
+   STATUS BADGE
+================================= */
+
+.badge {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.badge-aktif {
+  background: rgba(34,197,94,0.2);
+  color: #22c55e;
+}
+
+.badge-banned {
+  background: rgba(239,68,68,0.2);
+  color: #ef4444;
+}
+
+/* ===============================
+   PENGUMUMAN LIST
+================================= */
+
+#listPengumuman {
+  list-style: none;
+  display: grid;
+  gap: 20px;
+}
+
+#listPengumuman li {
+  background: rgba(255,255,255,0.07);
+  padding: 18px;
+  border-radius: 16px;
+  border-left: 4px solid var(--gold);
+}
+
+#listPengumuman b {
+  font-size: 18px;
+  color: var(--gold);
+}
+
+#listPengumuman p {
+  margin-top: 8px;
+  line-height: 1.6;
+}
+
+/* ===============================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 768px) {
+  body {
+    padding: 20px;
+  }
+
+  h2 {
+    font-size: 22px;
+  }
+
+  table {
+    font-size: 12px;
+  }
+}
+
+.chat-message {
+  display:flex;
+  margin:8px 0;
+  align-items:flex-end;
+}
+
+.chat-message.me {
+  justify-content:flex-end;
+}
+
+.chat-avatar {
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:#ccc;
+  margin:0 6px;
+}
+
+.bubble {
+  max-width:70%;
+  padding:8px 12px;
+  border-radius:12px;
+  background:#f1f1f1;
+}
+
+.chat-message.me .bubble {
+  background:#dcf8c6;
+}
+
+.chat-name {
+  font-size:12px;
+  font-weight:bold;
+}
+
+.chat-text {
+  font-size:14px;
+}
+
+.history-card {
+  background: #111;
+  border-left: 4px solid #00ffd5;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 8px;
+}
+.history-card h4 {
+  margin: 0 0 5px;
+}

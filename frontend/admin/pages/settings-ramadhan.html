@@ -1,0 +1,40 @@
+<h2>🌙 Mode Ramadhan</h2>
+
+<label>
+  <input type="checkbox" id="ramadhanToggle">
+  Aktifkan Mode Ramadhan
+</label>
+
+<br><br>
+
+<label>Imsak:
+  <input type="time" id="imsak">
+</label>
+
+<label>Tarawih:
+  <input type="time" id="tarawih">
+</label>
+
+<button onclick="save()">Simpan</button>
+
+<script>
+fetch("/api/ramadhan")
+  .then(r => r.json())
+  .then(d => {
+    ramadhanToggle.checked = d.is_active;
+    imsak.value = d.imsak;
+    tarawih.value = d.tarawih;
+  });
+
+function save() {
+  fetch("/api/ramadhan", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      is_active: ramadhanToggle.checked,
+      imsak: imsak.value,
+      tarawih: tarawih.value
+    })
+  });
+}
+</script>

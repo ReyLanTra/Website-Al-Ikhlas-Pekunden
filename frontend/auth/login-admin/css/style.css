@@ -1,0 +1,184 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  height: 100vh;
+  background:
+    radial-gradient(circle at top, #145a32, #020b07),
+    repeating-linear-gradient(
+      45deg,
+      rgba(255,215,0,.03),
+      rgba(255,215,0,.03) 10px,
+      transparent 10px,
+      transparent 20px
+    );
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+}
+
+.admin-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.admin-card {
+  width: 420px;
+  padding: 40px;
+  background: rgba(255,255,255,0.07);
+  backdrop-filter: blur(18px);
+  border-radius: 24px;
+  box-shadow: 0 35px 100px rgba(0,0,0,.8);
+  text-align: center;
+  animation: cardEnter .8s ease;
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(50px) scale(.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ===== LOGO (SEDANG & PAS) ===== */
+.logo-frame {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffeb3b, #c9a227);
+  padding: 5px;
+  box-shadow:
+    0 0 18px rgba(255,215,0,.45),
+    inset 0 0 10px rgba(0,0,0,.4);
+}
+
+.logo-frame img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #fff;
+  position: relative;
+  z-index: 2;
+}
+
+/* HALO ANIMASI */
+.halo {
+  position: absolute;
+  top: -14px;
+  left: -14px;
+  width: 138px;
+  height: 138px;
+  border-radius: 50%;
+  border: 2px dashed rgba(255,215,0,.4);
+  animation: rotateHalo 20s linear infinite;
+}
+
+@keyframes rotateHalo {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ===== TEXT ===== */
+.title {
+  font-size: 22px;
+  letter-spacing: 3px;
+  margin-top: 6px;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #d4e157;
+  margin-bottom: 16px;
+}
+
+.warning {
+  background: rgba(255,193,7,.15);
+  padding: 10px;
+  font-size: 13px;
+  border-left: 4px solid #ffc107;
+  border-radius: 6px;
+  margin-bottom: 18px;
+}
+
+blockquote {
+  font-size: 13px;
+  margin-bottom: 22px;
+  opacity: .9;
+}
+
+/* ===== FORM ===== */
+input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  outline: none;
+  margin-bottom: 15px;
+  background: rgba(255,255,255,.16);
+  color: #fff;
+}
+
+input::placeholder {
+  color: #ddd;
+}
+
+/* BUTTON SHIMMER */
+.btn-admin {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 14px;
+  font-weight: bold;
+  background: linear-gradient(
+    120deg,
+    #fbc02d 30%,
+    #fff59d 50%,
+    #fbc02d 70%
+  );
+  background-size: 200% auto;
+  cursor: pointer;
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  to { background-position: 200% center; }
+}
+
+.footer-note {
+  margin-top: 24px;
+  font-size: 11px;
+  opacity: .6;
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+  .admin-card {
+    width: 90%;
+    padding: 32px;
+  }
+
+  .logo-frame {
+    width: 95px;
+    height: 95px;
+  }
+
+  .halo {
+    width: 120px;
+    height: 120px;
+    top: -12px;
+    left: -12px;
+  }
+}

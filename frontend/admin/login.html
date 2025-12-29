@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Login | Mushola Al-Ikhlas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="../css/login-jamaah.css">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="https://www.google.com/recaptcha/api.js?render=6LfuBDYsAAAAAEEJJeXeNCy-j4T1zVQvx7C1uvaL"></script>
+</head>
+<script src="/js/recaptcha.js"></script>
+<body>
+
+<div class="login-box">
+  <h2>LOGIN ADMIN</h2>
+
+  <div id="g_id_onload"
+       data-client_id="742858019362-gdd1ei74g9oa78t6l4g1hdia12obldfi.apps.googleusercontent.com"
+       data-callback="handleAdminLogin">
+  </div>
+
+  <div class="g_id_signin" data-size="large"></div>
+  
+  <p>
+    <a href="../pages/login-jamaah.html">Login Jamaah</a>
+  </p>
+
+  <p style="text-align:center;margin-top:15px;">
+    © Hanya untuk Pengurus Mushola
+  </p>
+</div>
+
+<script type="module" src="/admin/js/admin-auth.js"></script>
+</body>
+</html>

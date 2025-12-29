@@ -1,0 +1,43 @@
+<h2>📊 Log Aktivitas Admin</h2>
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Waktu</th>
+      <th>Email</th>
+      <th>Role</th>
+      <th>Aksi</th>
+      <th>IP</th>
+    </tr>
+  </thead>
+  <tbody id="logBody"></tbody>
+</table>
+
+<script>
+fetch("/api/admin-logs", {
+  headers: {
+    Authorization: "Bearer " + localStorage.getItem("token")
+  }
+})
+.then(res => res.json())
+.then(data => {
+  const body = document.getElementById("logBody");
+  body.innerHTML = data.map(l => `
+    <tr>
+      <td>${new Date(l.created_at).toLocaleString()}</td>
+      <td>${l.admin_email}</td>
+      <td>${l.role}</td>
+      <td>${l.action}</td>
+      <td>${l.ip_address}</td>
+    </tr>
+  `).join("");
+});
+</script>
+
+<button onclick="window.open('/api/admin-logs/export/excel')">
+  Export Excel
+</button>
+
+<button onclick="window.open('/api/admin-logs/export/pdf')">
+  Export PDF
+</button>

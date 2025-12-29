@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Log-in Mushola Al-Ikhlas Pekunden</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+
+<section class="auth-wrapper">
+  <div class="auth-card">
+
+    <div class="auth-header">
+      <img src="https://i.ibb.co/HDmsXRW5/Al-Ikhlas-Pekunden.jpg">
+      <h1>Al-Ikhlas Pekunden</h1>
+      <span>Masuk ke Sistem Mushola</span>
+    </div>
+
+    <blockquote>
+      “Hanya dengan mengingat Allah hati menjadi tenteram”
+      <br><small>QS. Ar-Ra’d : 28</small>
+    </blockquote>
+
+    <form id="loginForm">
+      <div class="field">
+        <input type="email" placeholder="Email" required>
+      </div>
+      <div class="field">
+        <input type="password" placeholder="Password" required>
+      </div>
+      <button class="btn-main">Masuk</button>
+    </form>
+
+    <div class="separator">atau</div>
+
+    <div id="g_id_onload"
+         data-client_id="715888967736-50c7sbg9mfhm75k1n8io0ralutlvu8ai.apps.googleusercontent.com"
+         data-callback="handleGoogleLogin">
+    </div>
+    <div class="g_id_signin"></div>
+
+    <p class="switch">
+      Belum punya akun? <a href="register.html">Daftar</a>
+    </p>
+
+  </div>
+</section>
+
+<script src="js/script.js"></script>
+</body>
+</html>

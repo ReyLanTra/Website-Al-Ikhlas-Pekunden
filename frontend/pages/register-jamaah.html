@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Daftar Jamaah</title>
+  <link rel="stylesheet" href="../css/jamaah-auth.css">
+  <script src="https://www.google.com/recaptcha/api.js?render=6LfuBDYsAAAAAEEJJeXeNCy-j4T1zVQvx7C1uvaL"></script>
+</head>
+<script src="../js/recaptcha.js"></script>
+
+<body>
+
+  <div class="auth-box">
+    <img src="../assets/logo.png" class="logo">
+    <h2>DAFTAR JAMAAH</h2>
+
+    <input id="name" placeholder="Nama Lengkap">
+    <input id="email" type="email" placeholder="Email">
+    <input id="password" type="password" placeholder="Password">
+    <button onclick="register()">Daftar</button>
+
+    <p>Sudah punya akun?
+      <a href="login-jamaah.html">Login</a>
+    </p>
+
+    <p>
+      <a href="../admin/login.html">Admin Login</a>
+    </p>
+
+  </div>
+
+  <script type="module" src="../js/jamaah-auth.js"></script>
+</body>
+
+</html>

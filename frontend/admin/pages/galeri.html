@@ -1,0 +1,17 @@
+<h2>Upload Galeri</h2>
+
+<form id="galeriForm" enctype="multipart/form-data">
+  <input type="text" name="judul" placeholder="Judul Foto" required>
+
+  <select name="kategori">
+    <option value="eksterior">Eksterior</option>
+    <option value="interior">Interior</option>
+    <option value="qr">QR Code</option>
+  </select>
+
+  <input type="file" name="foto" accept="image/*" required>
+  <button>Upload</button>
+</form>
+
+<hr>
+<div id="galeriAdmin"></div>

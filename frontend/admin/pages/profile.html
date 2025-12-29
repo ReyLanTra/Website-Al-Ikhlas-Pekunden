@@ -1,0 +1,87 @@
+<h2> Profil Admin</h2>
+
+<!-- AVATAR -->
+<div style="margin-bottom:15px">
+  <img id="avatar" width="120" height="120"
+       style="border-radius:50%;object-fit:cover;border:3px solid #ddd">
+</div>
+
+<!-- NAMA + BADGE -->
+<h3 id="adminName"></h3>
+
+<!-- FORM -->
+<input id="name" placeholder="Nama"><br><br>
+
+<input id="username" placeholder="@username (tanpa spasi)"><br><br>
+
+<textarea id="bio" placeholder="Bio singkat tentang Anda"></textarea><br><br>
+
+<input type="file" id="avatarFile" accept="image/*"><br><br>
+
+<button onclick="save()"> Simpan Profil</button>
+
+<script>
+const token = localStorage.token;
+
+// =======================
+// LOAD PROFIL
+// =======================
+fetch("/api/admin-profile/me", {
+  headers: { Authorization: "Bearer " + token }
+})
+.then(r => r.json())
+.then(d => {
+  avatar.src = d.avatar || "../assets/default-avatar.png";
+  name.value = d.name || "";
+  username.value = d.username || "";
+  bio.value = d.bio || "";
+
+  // TAMPILKAN NAMA + BADGE
+  adminName.innerHTML = `
+    ${d.name || "Admin"}
+    ${
+      d.role === "high_admin"
+        ? `<span class="badge badge-high"> High Admin</span>`
+        : `<span class="badge badge-main"> Main Admin</span>`
+    }
+  `;
+});
+
+// =======================
+// PREVIEW AVATAR
+// =======================
+avatarFile.onchange = () => {
+  const file = avatarFile.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = e => avatar.src = e.target.result;
+  reader.readAsDataURL(file);
+};
+
+// =======================
+// SAVE PROFIL
+// =======================
+function save() {
+  if (username.value.includes(" ")) {
+    alert("Username tidak boleh mengandung spasi");
+    return;
+  }
+
+  const fd = new FormData();
+  fd.append("name", name.value);
+  fd.append("username", username.value.replace("@",""));
+  fd.append("bio", bio.value);
+  if (avatarFile.files[0]) {
+    fd.append("avatar", avatarFile.files[0]);
+  }
+
+  fetch("/api/admin-profile/update", {
+    method: "POST",
+    headers: { Authorization: "Bearer " + token },
+    body: fd
+  })
+  .then(r => r.json())
+  .then(() => alert(" Profil berhasil disimpan"));
+}
+</script>

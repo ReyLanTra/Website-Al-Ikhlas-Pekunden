@@ -1,0 +1,14 @@
+<button id="logoutBtn">Logout</button>
+
+<script>
+document.getElementById("logoutBtn").addEventListener("click", () => {
+  if (confirm("Yakin ingin logout?")) {
+    adminLogout();
+  }
+});
+</script>
+
+<script src="/js/auth.js"></script>
+
+<div id="auditBox"></div>
+<script src="/admin/js/audit-dashboard.js"></script>

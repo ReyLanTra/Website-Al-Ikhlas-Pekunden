@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Profil Admin</title>
+  <style>
+    body{font-family:sans-serif;background:#f5f5f5}
+    .profile{text-align:center;padding:30px}
+    .profile img{width:120px;height:120px;border-radius:50%}
+    .post{background:#fff;padding:15px;margin:10px;border-radius:10px}
+  </style>
+</head>
+<body>
+
+<div class="profile">
+  <img id="avatar">
+  <h2 id="name"></h2>
+  <p id="username"></p>
+  <p id="badge"></p>
+  <p id="bio"></p>
+</div>
+
+<div id="posts"></div>
+
+<script>
+const username = location.pathname.split("@")[1];
+
+fetch("/api/admin-public/" + username)
+.then(r=>r.json())
+.then(d=>{
+  const admin = d.admin;
+
+  avatar.src = admin.avatar || "/default-avatar.png";
+  name.innerText = admin.name;
+  document.getElementById("username").innerText = "@"+admin.username;
+  bio.innerText = admin.bio || "";
+
+  // BADGE
+  const badgeEl = document.getElementById("badge");
+  if (admin.role === "high_admin") {
+    badgeEl.innerHTML = `<span class="badge badge-high">👑 High Admin</span>`;
+  } else if (admin.role === "main_admin") {
+    badgeEl.innerHTML = `<span class="badge badge-main">✔ Main Admin</span>`;
+  }
+
+  posts.innerHTML = d.pengumuman.map(p=>`
+    <div class="post">
+      <p>${p.content}</p>
+      ❤️ ${p.likes}
+    </div>
+  `).join("");
+});
+</script>
+
+
+</body>
+</html>

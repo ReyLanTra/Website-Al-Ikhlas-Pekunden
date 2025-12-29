@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Pengumuman Mushola Al-Ikhlas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      background:#f2f2f2;
+      margin:0;
+      padding:0;
+    }
+
+    .container{
+      max-width:800px;
+      margin:auto;
+      padding:15px;
+    }
+
+    .card{
+      background:#fff;
+      border-radius:12px;
+      padding:15px;
+      margin-bottom:20px;
+      box-shadow:0 4px 10px rgba(0,0,0,.08);
+    }
+
+    .admin-info{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .admin-info img{
+      width:45px;
+      height:45px;
+      border-radius:50%;
+      object-fit:cover;
+    }
+
+    .admin-info b{
+      font-size:14px;
+    }
+
+    .admin-info small{
+      color:#666;
+      font-size:12px;
+    }
+
+    .content{
+      margin:10px 0;
+      line-height:1.6;
+    }
+
+    .actions{
+      display:flex;
+      align-items:center;
+      gap:15px;
+      margin-top:10px;
+    }
+
+    .actions button{
+      background:none;
+      border:none;
+      cursor:pointer;
+      font-size:14px;
+    }
+
+    .comments{
+      margin-top:15px;
+      border-top:1px solid #eee;
+      padding-top:10px;
+    }
+
+    .comment{
+      display:flex;
+      gap:8px;
+      margin-bottom:8px;
+    }
+
+    .comment img{
+      width:30px;
+      height:30px;
+      border-radius:50%;
+    }
+
+    .comment-box{
+      background:#f7f7f7;
+      padding:6px 10px;
+      border-radius:10px;
+      width:100%;
+    }
+
+    .comment-box b{
+      font-size:12px;
+    }
+
+    .comment-box p{
+      margin:3px 0 0;
+      font-size:13px;
+    }
+
+    .comment-input{
+      display:flex;
+      gap:5px;
+      margin-top:8px;
+    }
+
+    .comment-input input{
+      flex:1;
+      padding:8px;
+      border-radius:8px;
+      border:1px solid #ccc;
+    }
+
+    .comment-input button{
+      padding:8px 12px;
+      border:none;
+      border-radius:8px;
+      background:#2c7be5;
+      color:#fff;
+      cursor:pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container" id="pengumumanList"></div>
+
+<script>
+const token = localStorage.token || null;
+
+// =======================
+// LOAD PENGUMUMAN
+// =======================
+function loadPengumuman(){
+  fetch("/api/pengumuman")
+    .then(r => r.json())
+    .then(data => {
+      pengumumanList.innerHTML = "";
+      data.forEach(p => renderPengumuman(p));
+    });
+}
+
+// =======================
+// RENDER PENGUMUMAN
+// =======================
+function renderPengumuman(p){
+  const div = document.createElement("div");
+  div.className = "card";
+  div.innerHTML = `
+    <div class="admin-info">
+      <img src="${p.avatar || '/default-avatar.png'}">
+      <div>
+        <b>${p.name}</b><br>
+        <small>@${p.username} • ${new Date(p.created_at).toLocaleString()}</small>
+      </div>
+    </div>
+
+    <div class="content">${p.content}</div>
+
+    <div class="actions">
+      <button onclick="like(${p.id})">❤️</button>
+      <span id="likes-${p.id}">${p.likes}</span>
+    </div>
+
+    <div class="comments" id="comments-${p.id}">
+      <div class="comment-input">
+        <input id="input-${p.id}" placeholder="Tulis komentar...">
+        <button onclick="comment(${p.id})">Kirim</button>
+      </div>
+    </div>
+  `;
+  pengumumanList.appendChild(div);
+  loadComments(p.id);
+}
+
+// =======================
+// LIKE
+// =======================
+function like(id){
+  if(!token){
+    alert("Login dulu untuk menyukai pengumuman");
+    return;
+  }
+
+  fetch(`/api/pengumuman/${id}/like`,{
+    method:"POST",
+    headers:{
+      Authorization:"Bearer "+token
+    }
+  }).then(() => loadPengumuman());
+}
+
+// =======================
+// COMMENT
+// =======================
+function comment(id){
+  if(!token){
+    alert("Login dulu untuk berkomentar");
+    return;
+  }
+
+  const text = document.getElementById("input-"+id).value;
+  if(!text.trim()) return;
+
+  fetch(`/api/pengumuman/${id}/comment`,{
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json",
+      Authorization:"Bearer "+token
+    },
+    body:JSON.stringify({ comment:text })
+  }).then(() => {
+    document.getElementById("input-"+id).value = "";
+    loadComments(id);
+  });
+}
+
+// =======================
+// LOAD COMMENTS
+// =======================
+function loadComments(id){
+  fetch(`/api/pengumuman/${id}/comments`)
+    .then(r => r.json())
+    .then(data => {
+      const box = document.getElementById("comments-"+id);
+      data.forEach(c => {
+        const d = document.createElement("div");
+        d.className = "comment";
+        d.innerHTML = `
+          <img src="${c.avatar || '../default-avatar.png'}">
+          <div class="comment-box">
+            <b>${c.name || 'Jamaah'}</b>
+            <p>${c.comment}</p>
+          </div>
+        `;
+        box.appendChild(d);
+      });
+    });
+}
+
+// INIT
+loadPengumuman();
+</script>
+
+</body>
+</html>

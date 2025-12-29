@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Verifikasi Email</title>
+</head>
+<body>
+<h2>Memverifikasi email...</h2>
+
+<script>
+const token = new URLSearchParams(location.search).get("token");
+
+fetch(`/api/jamaah-auth/verify-email?token=${token}`)
+  .then(res => res.json())
+  .then(r => {
+    document.body.innerHTML = r.success
+      ? "<h2>✅ Email berhasil diverifikasi</h2><a href='login-jamaah.html'>Login</a>"
+      : "<h2>❌ Verifikasi gagal</h2>";
+  });
+</script>
+</body>
+</html>

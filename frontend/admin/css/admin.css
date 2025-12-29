@@ -1,0 +1,94 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: white;
+}
+
+.admin-container {
+  display: flex;
+  height: 100vh;
+}
+
+.sidebar {
+  width: 260px;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+}
+
+.sidebar h2 {
+  text-align: center;
+  color: gold;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  padding: 12px;
+  margin: 8px 0;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.sidebar li:hover {
+  background: rgba(255,215,0,0.2);
+}
+
+.content {
+  flex: 1;
+  padding: 30px;
+  overflow-y: auto;
+}
+
+.chat-message {
+  display:flex;
+  margin:8px 0;
+  align-items:flex-end;
+}
+
+.chat-message.me {
+  justify-content:flex-end;
+}
+
+.chat-avatar {
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:#ccc;
+  margin:0 6px;
+}
+
+.bubble {
+  max-width:70%;
+  padding:8px 12px;
+  border-radius:12px;
+  background:#f1f1f1;
+}
+
+.chat-message.me .bubble {
+  background:#dcf8c6;
+}
+
+.chat-name {
+  font-size:12px;
+  font-weight:bold;
+}
+
+.chat-text {
+  font-size:14px;
+}
+
+.history-card {
+  background: #111;
+  border-left: 4px solid #00ffd5;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 8px;
+}
+.history-card h4 {
+  margin: 0 0 5px;
+}

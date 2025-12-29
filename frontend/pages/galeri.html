@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Galeri Mushola Al-Ikhlas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/galeri.css">
+</head>
+<body>
+
+<header class="page-header">
+  <h1>Galeri Mushola Al-Ikhlas Pekunden</h1>
+  <p class="ayat">
+    “Allah itu indah dan mencintai keindahan”
+    <br><small>(HR. Muslim)</small>
+  </p>
+</header>
+
+<!-- ===== FILTER ===== -->
+<div class="filter">
+  <button onclick="filterGaleri('all')">Semua</button>
+  <button onclick="filterGaleri('eksterior')">Eksterior</button>
+  <button onclick="filterGaleri('interior')">Interior</button>
+  <button onclick="filterGaleri('qr')">QR Maps</button>
+</div>
+
+<!-- ===== GALERI ===== -->
+<div class="gallery">
+
+  <!-- EKSTERIOR -->
+  <img src="https://i.ibb.co.com/jvbVfGRV/IMG-20251212-154045-832.jpg" class="item eksterior">
+  <img src="https://i.ibb.co.com/N6JQNvkb/IMG-20251212-154057-326.jpg" class="item eksterior">
+  <img src="https://i.ibb.co.com/5X1dnR7c/IMG-20251212-154206-689.jpg" class="item eksterior">
+  <img src="https://i.ibb.co.com/DfBSZvtz/IMG-20251212-154212-806.jpg" class="item eksterior">
+  <img src="https://i.ibb.co.com/sJdyjvL4/IMG-20251212-154340-392.jpg" class="item eksterior">
+  <img src="https://i.ibb.co.com/TxxVLn9h/IMG-20251212-154344-326.jpg" class="item eksterior">
+  <img src="https://i.ibb.co.com/fGdfdYNc/IMG-20251212-154409-620.jpg" class="item eksterior">
+  <img src="https://i.ibb.co.com/Ly5V53M/IMG-20251212-154420-046.jpg" class="item eksterior">
+  <img src="https://i.ibb.co.com/twz5ptTZ/IMG-20251212-154441-672.jpg" class="item eksterior">
+  <img src="https://i.ibb.co.com/tgSBWHj/IMG-20251212-154449-230.jpg" class="item eksterior">
+  <img src="https://i.ibb.co.com/4Z0w7Qzd/IMG-20251212-154705-438.jpg" class="item eksterior">
+  <img src="https://i.ibb.co.com/Y42LHVYq/IMG-20251212-154710-616.jpg" class="item eksterior">
+  <img src="https://i.ibb.co.com/Lzbyh8FD/IMG-20251212-154724-4-Panorama.jpg" class="item eksterior">
+
+  <!-- INTERIOR -->
+  <img src="https://i.ibb.co.com/ZzncwctN/IMG-20251212-154505-394.jpg" class="item interior">
+  <img src="https://i.ibb.co.com/LX8q7SpR/IMG-20251212-154511-015.jpg" class="item interior">
+  <img src="https://i.ibb.co.com/TqT3fwBh/IMG-20251212-154519-256.jpg" class="item interior">
+  <img src="https://i.ibb.co.com/cKnD6dJK/IMG-20251212-154525-786.jpg" class="item interior">
+  <img src="https://i.ibb.co.com/Ldj0Zjzz/IMG-20251212-154533-630.jpg" class="item interior">
+  <img src="https://i.ibb.co.com/5bkqxvf/IMG-20251212-154536-916.jpg" class="item interior">
+  <img src="https://i.ibb.co.com/DPVG5VK0/IMG-20251212-154558-8-Panorama.jpg" class="item interior">
+  <img src="https://i.ibb.co.com/CsN7nFJN/IMG-20251212-154615-3-Panorama.jpg" class="item interior">
+
+  <!-- QR -->
+  <img src="https://i.ibb.co.com/JRSJBvqJ/Mushola-Al-Ikhlas-Pekunden-jpg.png" class="item qr">
+
+</div>
+
+<!-- ===== FULLSCREEN VIEW ===== -->
+<div id="lightbox" onclick="closeLightbox()">
+  <img id="lightbox-img">
+</div>
+
+<script src="../js/galeri.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard | Mushola Al-Ikhlas</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<div class="admin-container">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h2> Al-Ikhlas</h2>
+    <ul>
+      <li onclick="loadPage('dashboard')">Dashboard</li>
+      <li onclick="loadPage('pengumuman')">Pengumuman</li>
+      <li onclick="loadPage('galeri')">Galeri</li>
+      <li onclick="loadPage('jamaah')">Jamaah</li>
+      <li onclick="loadPage('theme')">Theme Editor</li>
+      <li id="adminManagement">Manajemen Admin</li>
+      <li onclick="logout()">Logout</li>
+    </ul>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="content">
+    <h1 id="pageTitle">Dashboard Admin</h1>
+    <div id="contentArea"></div>
+  </main>
+
+</div>
+
+<script src="js/auth-guard.js"></script>
+<script src="js/api.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

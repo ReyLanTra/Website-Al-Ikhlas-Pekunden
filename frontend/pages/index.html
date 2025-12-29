@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Mushola Al-Ikhlas Pekunden</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <a href="/admin/login-admin.html" class="btn-login-admin">
+    <i class="icon-lock"></i>
+    Login Admin
+  </a>
+
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/home-3d.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script src="../js/theme-loader.js" defer></script>
+</head>
+<body>
+
+<!-- ================= TOP BAR ================= -->
+<header class="top-bar">
+  <div class="time-zone">
+    <span id="wib"></span>
+    <span id="wita"></span>
+    <span id="wit"></span>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <img src="../assets/logo.png" class="logo">
+  <h1>Mushola Al-Ikhlas Pekunden</h1>
+
+  <p class="ayat">
+    “Sesungguhnya yang memakmurkan masjid-masjid Allah hanyalah orang-orang
+    yang beriman kepada Allah dan hari kemudian…”
+    <br><small>(QS. At-Taubah: 18)</small>
+  </p>
+
+  <div class="hero-buttons">
+    <a href="https://maps.app.goo.gl/ugA1MS999EWiHbci6" target="_blank" class="btn">
+       Google Maps
+    </a>
+    <a href="https://g.page/r/CZDvcV-QU1vREBI/review" target="_blank" class="btn gold">
+       Beri Rating
+    </a>
+  </div>
+</section>
+
+<!-- ================= INFO MUSHOLA ================= -->
+<section class="section info">
+  <h2> Informasi Mushola</h2>
+  <div class="info-grid">
+    <div class="info-item">
+      <p><b>Alamat:</b> Pakulaut, Kec. Margasari, Kab. Tegal</p>
+    </div>
+    <div class="info-item">
+      <p><b>Koordinat:</b> -7.102246, 109.015242</p>
+    </div>
+    <div class="info-item">
+      <p><b>Buka:</b> 24 Jam</p>
+    </div>
+    <div class="info-item">
+      <p><b>Telepon 1:</b> +62 857-8628-9394</p>
+    </div>
+    <div class="info-item">
+      <p><b>Telepon 2:</b> +62 858-0024-0112</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= JADWAL SHOLAT ================= -->
+<section id="jadwalSholat">
+  <h2> Jadwal Sholat Hari Ini</h2>
+  <ul id="jadwalList"></ul>
+</section>
+
+<script src="../js/jadwal.js"></script>
+<script src="/js/adzan-player.js"></script>
+
+<!-- ================= PENGUMUMAN ================= -->
+<section id="pengumuman">
+  <h2> Pengumuman</h2>
+  <div class="pengumuman">
+  <img src="${p.avatar}" class="avatar">
+  <div>
+    <strong>${p.name}</strong>
+    <small>@${p.username}</small>
+    <p>${p.content}</p>
+  </div>
+</div>
+</section>
+
+<script>
+fetch("/api/pengumuman")
+.then(r=>r.json())
+.then(data=>{
+  pengumuman.innerHTML = data.map(p=>`
+    <div class="pengumuman-card">
+      <img src="${p.avatar || '/default-avatar.png'}" class="avatar">
+      <div>
+        <b>${p.name}</b>
+        <small>@${p.username}</small>
+        <h4>${p.title}</h4>
+        <p>${p.content}</p>
+        <small>${new Date(p.created_at).toLocaleString()}</small>
+      </div>
+    </div>
+  `).join("");
+});
+</script>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" class="py-20 bg-white">
+  <div class="max-w-4xl mx-auto px-6">
+    
+    <div class="flex justify-center mb-6">
+      <span class="px-4 py-1 text-xs font-bold tracking-[0.2em] text-emerald-700 uppercase bg-emerald-50 rounded-full border border-emerald-100">
+        Profil Mushola
+      </span>
+    </div>
+
+    <div class="text-center mb-10">
+      <h2 class="text-3xl md:text-5xl font-extrabold text-gray-900 leading-tight">
+        Rumah Ibadah yang <br>
+        <span class="text-emerald-700 italic">Terbuka untuk Semua.</span>
+      </h2>
+    </div>
+
+    <div class="prose prose-lg mx-auto text-gray-600 space-y-6 text-center leading-relaxed">
+      <p class="text-xl text-gray-700 font-medium">
+        Mushola Al-Ikhlas Pekunden hadir sebagai oase spiritual di tengah kesibukan masyarakat Pakulaut, Kabupaten Tegal.
+      </p>
+      
+      <p>
+        Berawal dari keinginan luhur untuk menyediakan tempat sujud yang nyaman, Mushola Al-Ikhlas kini bertransformasi menjadi pusat kegiatan keagamaan yang memadukan keramahan lokal dengan pengelolaan modern. Kami percaya bahwa rumah Allah harus menjadi tempat paling tenang bagi setiap hamba-Nya.
+      </p>
+
+      <div class="grid md:grid-cols-2 gap-8 text-left mt-12 py-8 border-y border-gray-100">
+        <div>
+          <h4 class="font-bold text-emerald-800 mb-2 uppercase tracking-wide text-sm">Visi Kami</h4>
+          <p class="text-sm">Menjadi pusat dakwah yang sejuk, transparan dalam pengelolaan, dan selalu hadir bagi masyarakat sekitar maupun musafir yang melintas.</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-emerald-800 mb-2 uppercase tracking-wide text-sm">Akses 24 Jam</h4>
+          <p class="text-sm">Sesuai namanya, Al-Ikhlas, kami tulus melayani. Pintu mushola selalu terbuka 24 jam penuh untuk memberikan ruang ibadah yang aman bagi siapapun tanpa terkecuali.</p>
+        </div>
+      </div>
+
+      <p class="text-sm italic pt-6">
+        "Menghadirkan kenyamanan ibadah di setiap waktu, menjaga ukhuwah di setiap langkah."
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section id="galeri">
+  <h2> Galeri Mushola</h2>
+
+  <div class="filter">
+    <button onclick="filterGaleri('all')">Semua</button>
+    <button onclick="filterGaleri('eksterior')">Eksterior</button>
+    <button onclick="filterGaleri('interior')">Interior</button>
+    <button onclick="filterGaleri('qr')">QR Code</button>
+  </div>
+
+  <div id="galeriGrid"></div>
+</section>
+
+<!-- ===== FASILITAS ===== -->
+<section id="fasilitas" class="py-16 bg-gray-50">
+  <div class="max-w-6xl mx-auto px-4">
+    
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-emerald-800 mb-2"> Fasilitas Kami</h2>
+      <div class="w-20 h-1 bg-amber-500 mx-auto rounded-full"></div>
+      <p class="text-gray-600 mt-4 italic">Sarana penunjang ibadah yang nyaman untuk jemaah Mushola Al-Ikhlas Pekunden.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-emerald-100 hover:shadow-md transition duration-300">
+        <div class="w-12 h-12 bg-emerald-100 text-emerald-700 rounded-lg flex items-center justify-center mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Ruang Utama Salat</h3>
+        <p class="text-gray-600 leading-relaxed text-sm">Ruang ibadah yang luas dan sejuk, dilengkapi AC serta ventilasi udara yang baik untuk kekhusyukan ibadah.</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-emerald-100 hover:shadow-md transition duration-300">
+        <div class="w-12 h-12 bg-emerald-100 text-emerald-700 rounded-lg flex items-center justify-center mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Area Wudhu Bersih</h3>
+        <p class="text-gray-600 leading-relaxed text-sm">Tempat wudhu yang terjaga kebersihannya dengan jumlah kran air yang memadai bagi jamaah laki-laki dan perempuan.</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-emerald-100 hover:shadow-md transition duration-300">
+        <div class="w-12 h-12 bg-emerald-100 text-emerald-700 rounded-lg flex items-center justify-center mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Perlengkapan Salat</h3>
+        <p class="text-gray-600 leading-relaxed text-sm">Tersedia mukena, sarung, dan Al-Qur'an yang tersusun rapi untuk digunakan oleh pengunjung.</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-emerald-100 hover:shadow-md transition duration-300">
+        <div class="w-12 h-12 bg-emerald-100 text-emerald-700 rounded-lg flex items-center justify-center mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Sound System Modern</h3>
+        <p class="text-gray-600 leading-relaxed text-sm">Sistem pengeras suara yang jernih untuk memastikan suara azan dan kajian terdengar dengan baik.</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-emerald-100 hover:shadow-md transition duration-300">
+        <div class="w-12 h-12 bg-emerald-100 text-emerald-700 rounded-lg flex items-center justify-center mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Area Parkir</h3>
+        <p class="text-gray-600 leading-relaxed text-sm">Tersedia lahan parkir yang memadai untuk kendaraan jamaah baik roda dua maupun roda empat.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= MAPS EMBED ================= -->
+<section id="maps">
+  <h2> Lokasi Mushola</h2>
+  <iframe
+    src="https://www.google.com/maps/embed/v1/place?q=V2X8%2B44%20Pakulaut%2C%20Kabupaten%20Tegal%2C%20Jawa%20Tengah&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8"
+    loading="lazy">
+  </iframe>
+
+  <div class="map-btn">
+    <a href="https://maps.app.goo.gl/ugA1MS999EWiHbci6" target="_blank">Buka Google Maps</a>
+    <a href="https://g.page/r/CZDvcV-QU1vREBI/review" target="_blank"> Beri Review</a>
+  </div>
+</section>
+
+<!-- ================= SOSIAL MEDIA ================= -->
+<section class="section dark">
+  <h2>Media Sosial</h2>
+
+  <div class="sosmed-grid">
+    <a href="https://discord.gg/Eb8nnyMt" target="_blank"><i class="fab fa-discord"></i> Discord</a>
+    <a href="https://www.instagram.com/itz.reyyzzrr" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
+    <a href="https://www.tiktok.com/@itz.reyyzzrr" target="_blank"><i class="fab fa-tiktok"></i> TikTok</a>
+    <a href="https://t.me/reyzardisini" target="_blank"><i class="fab fa-telegram"></i> Telegram</a>
+    <a href="https://youtube.com/@reylan_ch" target="_blank"><i class="fab fa-youtube"></i> YouTube</a>
+    <a href="https://x.com/ReyzarP" target="_blank"><i class="fab fa-x-twitter"></i> Twitter</a>
+    <a href="https://www.facebook.com/profile.php?id=100089945856589" target="_blank"><i class="fab fa-facebook"></i> Facebook</a>
+    <a href="https://id.pinterest.com/orangpolos/" target="_blank"><i class="fab fa-pinterest"></i> Pinterest</a>
+    <a href="https://id.linkedin.com/in/reyzar-alansyah-putra-693737379" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+    <a href="https://github.com/ReyLanTra" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+    <a href="https://m.twitch.tv/reylan_junior/home" target="_blank"><i class="fab fa-twitch"></i> Twitch</a>
+    <a href="https://www.threads.com/@itz.reyyzzrr" target="_blank"><i class="fab fa-threads"></i> Threads</a>
+    <a href="https://wa.me/6285786289394" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp 1</a>
+    <a href="https://wa.me/6285800240112" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp 2</a>
+  </div>
+</section>
+
+<!-- ================= DIGITAL DINATION ================= -->
+<section class="digital-donation">
+        <div class="container">
+            <div class="section-title">
+                <h2>Donasi Digital</h2>
+                <p>Dukung kegiatan dan pengembangan Mushola Al-Ikhlas melalui donasi digital</p>
+            </div>
+            
+            <div class="donation-options">
+                <div class="donation-option">
+                    <h4>QRIS</h4>
+                    <div class="qr-code">
+                        <img src="https://i.ibb.co.com/mw7WM9Q/IMG-20251213-WA0001.jpg" alt="QRIS" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
+                    </div>
+                    <p>Scan untuk donasi via QRIS</p>
+                </div>
+                
+                <div class="donation-option">
+                    <h4>Dana Transfer</h4>
+                    <div class="qr-code">
+                        <img src="https://i.ibb.co.com/HkGrGHs/Dana-Indonesia-Digital-Wallet-Logo-Vector-icon-Logo-Vector.jpg" alt="DANA LOGO" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
+                    </div>
+                    <p>DANA: 085800240112<br>a.n. Reyzar Alansyah</p>
+                </div>
+                
+                <div class="donation-option">
+                    <h4>Gopay Transfer</h4>
+                    <div class="qr-code">
+                        <img src="https://i.ibb.co.com/SXSNxQmR/Icon-Gopay.jpg" alt="GOPAY LOGO" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
+                    </div>
+                    <p>GOPAY: 085800240112<br>a.n. Reyzar Alansyah</p>
+                </div>
+                
+                <div class="donation-option">
+                    <h4>Ovo Transfer</h4>
+                    <div class="qr-code">
+                        <img src="https://i.ibb.co.com/dJgKKVwx/75b785b9-b102-4117-b6e1-e28d164e2585.jpg" alt="OVO LOGO" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
+                    </div>
+                    <p>OVO: 085800240112<br>a.n. Reyzar Alansyah</p>
+                </div>
+                
+                <div class="donation-option">
+                    <h4>Shopee Pay</h4>
+                    <div class="qr-code">
+                        <img src="https://i.ibb.co.com/QFpZZ3K0/V-Shopee-Pay-c-a-VIETNAM-ESPORTS-DEVELOPMENT-JOINT-STOCK-COMPANY.jpg" alt="SHOPEE PAY LOGO" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
+                    </div>
+                    <p>NO: 085800240112<br>a.n. Reyzar Alansyah</p>
+                </div>
+                
+                <div class="donation-option">
+                    <h4>Google Maps QR</h4>
+                    <div class="qr-code">
+                        <img src="https://i.ibb.co.com/JRSJBvqJ/Mushola-Al-Ikhlas-Pekunden-jpg.png" alt="QR Code Google Maps" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
+                    </div>
+                    <p>Scan untuk langsung ke Google Maps</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <p>© 2025 Mushola Al-Ikhlas Pekunden • Buka 24 Jam</p>
+</footer>
+
+<!-- ================= SCRIPT ================= -->
+<script src="../js/main.js"></script>
+</body>
+</html>
